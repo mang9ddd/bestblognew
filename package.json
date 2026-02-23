@@ -1,0 +1,17 @@
+{
+  "name": "bestblog",
+  "version": "1.0.0",
+  "description": "Lablog 포스팅 진단 + 네이버 순위 확인 자동화",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "postinstall": "echo 'skip playwright install in docker'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "playwright": "^1.40.0",
+    "exceljs": "^4.4.0",
+    "uuid": "^9.0.0"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>블로그 진단 자동화</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>블로그 진단 자동화</h1>
+      <p class="subtitle">Lablog 포스팅 진단 + 네이버 순위 확인</p>
+    </header>
+
+    <section class="card login-section">
+      <h2>Lablog 로그인 정보</h2>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="username">아이디</label>
+          <input type="text" id="username" placeholder="lablog.co.kr 아이디">
+        </div>
+        <div class="input-group">
+          <label for="password">비밀번호</label>
+          <input type="password" id="password" placeholder="비밀번호">
+        </div>
+      </div>
+    </section>
+
+    <section class="card links-section">
+      <h2>블로그 링크 입력</h2>
+      <p class="help-text">한 줄에 <strong>메인키워드</strong>와 <strong>블로그링크</strong>를 입력하세요. (엑셀 복사 붙여넣기 가능)</p>
+      <textarea id="linksInput" rows="10" placeholder="강남맛집 https://blog.naver.com/example/123456789
+서울카페추천 https://blog.naver.com/example/987654321
+홍대데이트 https://blog.naver.com/example/111222333"></textarea>
+      <div class="input-footer">
+        <span id="linkCount">입력된 링크: 0개</span>
+        <div class="btn-group">
+          <button class="action-btn btn-all" onclick="startDiagnosis('all')">전체 분석</button>
+          <button class="action-btn btn-diagnose" onclick="startDiagnosis('diagnose')">포스팅 진단만</button>
+          <button class="action-btn btn-rank" onclick="startDiagnosis('rank')">순위 분석만</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card progress-section" id="progressSection" style="display:none;">
+      <h2>진행 상황</h2>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar">
+          <span id="progressText">0%</span>
+        </div>
+      </div>
+      <div class="progress-summary" id="progressSummary">대기 중...</div>
+      <div class="log-container" id="logContainer"></div>
+    </section>
+
+    <section class="card download-section" id="downloadSection" style="display:none;">
+      <h2>결과 다운로드</h2>
+      <p id="resultSummary"></p>
+      <button id="downloadBtn" class="download-btn" onclick="downloadExcel()">Excel 파일 다운로드</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
